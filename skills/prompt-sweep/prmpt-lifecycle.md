@@ -158,26 +158,11 @@ single project with no `projects/` directory resolves to the cwd, which is also 
 The rule is about *separation*, not about any particular directory name. Never hardcode the names
 of a specific machine's trees here or in the skill.
 
-## Archive naming (prefix on move — hard rule)
+## Archive naming
 
-Archives are flat, but source files come from a project root **and** its subfolders (e.g.
-`app/`, `app/api/`, `app/web/`), all landing in the same `archive/`. To keep origin legible, on
-move **every** file gets its **immediate parent folder name** prepended — prompts and plans alike:
-
-- **Always prefix; no exceptions, no dedup.** Even project-root files get the project-folder name;
-  even a file whose name already starts with its folder gets it again. Doubling is expected, not a bug.
-- **Immediate parent only**, not the full path: `app/api/x` → `api-x`, never `app-api-x`.
-- **Names inside archived files keep their pre-move form** — `SUPERSEDED by …` banners and "Full
-  plan is in …" pointers are never rewritten. To find the file, add the same parent-folder prefix.
-
-Examples (all → `app/archive/`):
-- `app/api/auth-refactor-prompt-2026-06-28.md` → `api-auth-refactor-prompt-2026-06-28.md`
-- `app/web/web-prompt-2026-06-16.md` → `web-web-prompt-2026-06-16.md` *(doubled — correct)*
-- `app/db-migration-prompt-2026-06-16.md` *(project root)* → `app-db-migration-prompt-2026-06-16.md`
-- `app/app-release-prompt-2026-06-28.md` *(project root)* → `app-app-release-prompt-2026-06-28.md` *(doubled — correct)*
-
-The archive-folder **location** may consolidate later (subfolders don't yet own their own
-`archive/`); this naming rule keeps names consistent regardless of where the folders land.
+A moved file keeps its own name (Jim, 2026-12-13). On a name clash, it gets the next unused letter
+after its date (`x-plan-2026-12-13.md` → `x-plan-2026-12-13b.md`); a name with no date gets `-b`
+before the extension. Reason: a folder prefix added no value and made a search by the original name fail.
 
 ## Non-negotiables
 

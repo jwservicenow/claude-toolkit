@@ -104,8 +104,8 @@ on an open topic; REUSABLE = keep-loose). If both tables are empty, say
 
 Ask the user to approve — **per-file** (list the numbers) or **all**. For Table B they confirm or
 override each recommendation. Then, per file:
-- **archive** → stamp the DONE/SUPERSEDED banner as its first line, then move it to `archive/`,
-  prefixing the filename per the spec's **Archive naming** rule (immediate parent folder, always, every file, no dedup).
+- **archive** → stamp the DONE/SUPERSEDED banner as its first line, then move it to `archive/`
+  under its own name; on a name clash, follow the spec's **Archive naming** rule.
 - **mark REUSABLE** → stamp the `LIFECYCLE: REUSABLE — keep-loose.` marker; leave in place.
 - **keep ACTIVE** → leave untouched.
 - **move into `projects/<name>/`** → leave untouched; the user moves it, and a later run sweeps it
